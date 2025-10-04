@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <title>Playhirys - Profile</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script>
+    // Check if ethers loaded properly
+    if (typeof ethers === 'undefined') {
+      console.error('Ethers.js failed to load. Trying alternative CDN...');
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js';
+      script.onload = function() {
+        console.log('Ethers.js loaded from alternative CDN');
+        // Reinitialize wallet integration
+        if (window.walletIntegration) {
+          window.walletIntegration.init();
+        }
+      };
+      script.onerror = function() {
+        console.error('Failed to load ethers.js from all sources');
+        alert('Failed to load Irys library. Please refresh the page.');
+      };
+      document.head.appendChild(script);
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Floating Buttons -->
+  <div class="floating-buttons">
+    <a href="https://iryshub.xyz/" class="follow-button" target="_blank" rel="noopener noreferrer">
+      <img src="images/vch.jpg" alt="VCH" class="follow-icon">
+    </a>
+    <a href="https://x.com/irys_xyz" class="irys-button" target="_blank" rel="noopener noreferrer">
+      <img src="images/irys.jpg" alt="Irys" class="irys-icon">
+    </a>
+  </div>
+  
+  <!-- Top Right Faucet Button -->
+  <a href="https://irys.xyz/faucet" class="faucet-button" target="_blank" rel="noopener noreferrer">🚰 Irys Faucet</a>
+  
+  <!-- News Updates -->
+  <div class="news-updates" id="newsUpdates">
+    <div class="news-updates__header">
+      <div class="news-updates__title">
+        <span class="news-updates__icon">📰</span>
+        Latest Updates
+      </div>
+      <button class="news-updates__close" onclick="toggleNewsUpdates()">×</button>
+    </div>
+    <div class="news-updates__list">
+      <div class="news-updates__item">
+        <a href="https://phfirstevent.netlify.app/" class="news-updates__link">
+          PlayHirys first onchain event!
+          <span class="news-updates__time">Today</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="wrapper">
+    <header class="header">
+      <div class="header__container">
+        <a href="index.html" class="header__logo logo"><img src="images/logo.jpg" alt="Logo" /></a>
+        <div class="header__navigation">
+          <div class="header__menu menu">
+            <nav class="menu__body">
+              <nav class="menu__body">
+                <ul class="menu__list">
+                  <li class="menu__item"><a href="index.html" class="menu__link">Home</a></li>
+                  <li class="menu__item"><a href="contributors.html" class="menu__link">Contributors</a></li>
+                  <li class="menu__item dropdown">
+                    <a href="#" class="menu__link dropdown-toggle">Playground</a>
+                    <ul class="dropdown-menu">
+                      <li><a href="popsprite.html" class="dropdown-item">PopSprite</a></li>
+                      <li><a href="https://playhirys-gallery.netlify.app" class="dropdown-item">Gallery</a></li>
+                      <li>
+                        <a href="games/find-the-difference/index.html" class="dropdown-item sprite-link">
+                          <img src="images/sprite.png" alt="Sprite" class="sprite-icon">
+                          <span>FTD</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://juicypfp.netlify.app/" class="dropdown-item sprite-link">
+                          <img src="images/pfp-maker.png" alt="Juicy PFP Maker" class="sprite-icon">
+                          <span>PFP Maker</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="menu__item"><a href="games.html" class="menu__link">Games</a></li>
+                  <li class="menu__item">
+                    <a href="https://www.irysdune.xyz/" class="menu__link quest-link" target="_blank" rel="noopener noreferrer">
+                      <img src="images/quests.png" alt="Quest" class="quest-icon">
+                      <span>Quest</span>
+                    </a>
+                  </li>
+                  <li class="menu__item"><a href="profile.html" class="menu__link">Profile</a></li>
+                </ul>
+                <button id="headerConnectWallet" class="actions-header__button">🔗 Connect Wallet</button>
+              </nav>
+          </div>
+          <div class="header__actions actions-header">
+            <button type="button" class="menu__icon icon-menu"><span></span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="page__wallet wallet-section">
+        <div class="wallet-section__container">
+          <div class="wallet-status">
+            <h2 class="wallet-status__title title">Profile Status</h2>
+            <div class="wallet-status__content">
+              <div class="wallet-status__item">
+                <span class="wallet-status__label">Connection:</span>
+                <span id="connectionStatus" class="wallet-status__value">Not Connected</span>
+              </div>
+              <div class="wallet-status__item">
+                <span class="wallet-status__label">Network:</span>
+                <span id="networkStatus" class="wallet-status__value">Not Set</span>
+              </div>
+              <div class="wallet-status__item">
+                <span class="wallet-status__label">Address:</span>
+                <span id="walletAddress" class="wallet-status__value">No Address</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wallet-actions">
+            <h2 class="wallet-actions__title title">Profile Actions</h2>
+            <div class="wallet-actions__buttons">
+              <button id="connectWalletBtn" class="actions-header__button">
+                Connect Wallet
+              </button>
+              <button id="disconnectWalletBtn" class="actions-header__button" style="display: none;">
+                Disconnect Wallet
+              </button>
+              <button id="switchNetworkBtn" class="wallet-button wallet-button--secondary">
+                Switch to Irys Testnet
+              </button>
+              <button id="refreshProfileBtn" class="wallet-button wallet-button--secondary">
+                🔄 Refresh Profile
+              </button>
+              <button id="addNetworkBtn" class="wallet-button wallet-button--secondary">
+                🌐 Add Network
+              </button>
+            </div>
+          </div>
+
+          <div class="wallet-info">
+            <h2 class="wallet-info__title title">Profile Information</h2>
+            
+            <div class="wallet-info__content">
+              <div class="wallet-info__item">
+                <strong>Picnic with Sprite High Score:</strong> <span id="picnicHighScore">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>Picnic with Sprite Play Count:</strong> <span id="playCount">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>100 NAS vs 1 SPRITE EZ High Score:</strong> <span id="nasSpriteHighScore">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>100 NAS vs 1 SPRITE EZ Play Count:</strong> <span id="nasSpritePlayCount">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>100 NAS vs 1 SPRITE HD High Score:</strong> <span id="nasSpriteHDHighScore">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>100 NAS vs 1 SPRITE HD Play Count:</strong> <span id="nasSpriteHDPlayCount">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>100 NAS vs 1 SPRITE SHD High Score:</strong> <span id="nasSpriteSHDHighScore">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>100 NAS vs 1 SPRITE SHD Play Count:</strong> <span id="nasSpriteSHDPlayCount">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>Bubblesprite High Score:</strong> <span id="bubblespriteHighScore">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>Bubblesprite Play Count:</strong> <span id="bubblespritePlayCount">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>Spriteglide High Score:</strong> <span id="spriteglideHighScore">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>Spriteglide Play Count:</strong> <span id="spriteglidePlayCount">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>Spritestack High Score:</strong> <span id="spritestackHighScore">0</span>
+              </div>
+              <div class="wallet-info__item">
+                <strong>Spritestack Play Count:</strong> <span id="spritestackPlayCount">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <a href="https://x.com/playhirys" class="footer__policy" target="_blank" rel="noopener noreferrer">Follow Playhirys!</a>
+        <a href="" class="footer__logo logo"><img src="images/logo.jpg" alt="Logo" /></a>
+        <div class="footer__copyright"><a href="https://x.com/irys_xyz" target="_blank" rel="noopener noreferrer">Follow Irys!</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/wallet.js"></script>
+  <script>
+    // Initialize wallet integration for profile page
+    document.addEventListener('DOMContentLoaded', function() {
+      const headerWalletBtn = document.getElementById('headerConnectWallet');
+      const connectWalletBtn = document.getElementById('connectWalletBtn');
+      const disconnectWalletBtn = document.getElementById('disconnectWalletBtn');
+      const switchNetworkBtn = document.getElementById('switchNetworkBtn');
+      const refreshProfileBtn = document.getElementById('refreshProfileBtn');
+      const addNetworkBtn = document.getElementById('addNetworkBtn');
+      
+      function initializeProfileButtons() {
+        if (window.walletIntegration) {
+          console.log('Initializing profile page wallet buttons...');
+          
+          // Connect Wallet Button
+          if (connectWalletBtn) {
+            connectWalletBtn.addEventListener('click', function() {
+              console.log('Connect wallet button clicked');
+              window.walletIntegration.connectWallet();
+            });
+          }
+          
+          // Disconnect Wallet Button
+          if (disconnectWalletBtn) {
+            disconnectWalletBtn.addEventListener('click', function() {
+              console.log('Disconnect wallet button clicked');
+              window.walletIntegration.disconnectWallet();
+            });
+          }
+          
+          // Switch Network Button
+          if (switchNetworkBtn) {
+            switchNetworkBtn.addEventListener('click', function() {
+              console.log('Switch network button clicked');
+              window.walletIntegration.addNetworkToWallet();
+            });
+          }
+          
+          // Refresh Profile Button
+          if (refreshProfileBtn) {
+            refreshProfileBtn.addEventListener('click', function() {
+              console.log('Refresh profile button clicked');
+              // Add refresh functionality here
+            });
+          }
+          
+          // Add Network Button
+          if (addNetworkBtn) {
+            addNetworkBtn.addEventListener('click', function() {
+              console.log('Add network button clicked');
+              window.walletIntegration.addNetworkToWallet();
+            });
+          }
+          
+          // Header Connect Wallet Button
+          if (headerWalletBtn) {
+            headerWalletBtn.addEventListener('click', function() {
+              console.log('Header connect wallet button clicked');
+              if (window.walletIntegration.isConnected) {
+                window.walletIntegration.disconnectWallet();
+              } else {
+                window.walletIntegration.connectWallet();
+              }
+            });
+            
+            function updateHeaderButton() {
+              if (window.walletIntegration.isConnected) {
+                headerWalletBtn.textContent = window.walletIntegration.getShortWalletAddress();
+              } else {
+                headerWalletBtn.textContent = '🔗 Connect Wallet';
+              }
+            }
+            
+            window.walletIntegration.onStatusChange = updateHeaderButton;
+            setTimeout(updateHeaderButton, 1000); // Initial update with delay
+          }
+          
+          // Update UI based on wallet status
+          function updateProfileUI() {
+            const isConnected = window.walletIntegration.isConnected;
+            
+            // Update button visibility
+            if (connectWalletBtn) {
+              connectWalletBtn.style.display = isConnected ? 'none' : 'inline-block';
+            }
+            if (disconnectWalletBtn) {
+              disconnectWalletBtn.style.display = isConnected ? 'inline-block' : 'none';
+            }
+            
+            // Update status displays
+            const connectionStatus = document.getElementById('connectionStatus');
+            const networkStatus = document.getElementById('networkStatus');
+            const walletAddress = document.getElementById('walletAddress');
+            
+            if (isConnected) {
+              if (connectionStatus) connectionStatus.textContent = 'Connected';
+              if (networkStatus) networkStatus.textContent = 'Irys Testnet';
+              if (walletAddress) walletAddress.textContent = window.walletIntegration.getShortWalletAddress();
+            } else {
+              if (connectionStatus) connectionStatus.textContent = 'Not Connected';
+              if (networkStatus) networkStatus.textContent = 'Not Set';
+              if (walletAddress) walletAddress.textContent = 'No Address';
+            }
+          }
+          
+          // Listen for wallet status changes
+          window.walletIntegration.onStatusChange = updateProfileUI;
+          
+          // Initial update with delay to ensure restoration is complete
+          setTimeout(updateProfileUI, 1000);
+          
+          console.log('Profile page wallet buttons initialized successfully');
+        } else {
+          console.log('Wallet integration not available yet, retrying...');
+        }
+      }
+      
+      // Try to initialize immediately
+      initializeProfileButtons();
+      
+      // Also try after a delay in case wallet integration loads later
+      setTimeout(initializeProfileButtons, 2000);
+      setTimeout(initializeProfileButtons, 5000);
+    });
+    
+    // News Updates functionality
+    function toggleNewsUpdates() {
+      const newsUpdates = document.getElementById('newsUpdates');
+      if (newsUpdates) {
+        newsUpdates.style.display = newsUpdates.style.display === 'none' ? 'block' : 'none';
+      }
+    }
+    
+    // Auto-hide news updates after 10 seconds (optional)
+    setTimeout(function() {
+      const newsUpdates = document.getElementById('newsUpdates');
+      if (newsUpdates && newsUpdates.style.display !== 'none') {
+        // Uncomment the line below if you want auto-hide functionality
+        // newsUpdates.style.opacity = '0.7';
+      }
+    }, 10000);
+  </script>
+</body>
+
+</html>

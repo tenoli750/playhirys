@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <title>Playhirys - Contact</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script>
+    // Check if ethers loaded properly
+    if (typeof ethers === 'undefined') {
+      console.error('Ethers.js failed to load. Trying alternative CDN...');
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js';
+      script.onload = function() {
+        console.log('Ethers.js loaded from alternative CDN');
+        // Reinitialize wallet integration
+        if (window.walletIntegration) {
+          window.walletIntegration.init();
+        }
+      };
+      script.onerror = function() {
+        console.error('Failed to load ethers.js from all sources');
+        alert('Failed to load Irys library. Please refresh the page.');
+      };
+      document.head.appendChild(script);
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Floating Buttons -->
+  <div class="floating-buttons">
+    <a href="https://iryshub.xyz/" class="follow-button" target="_blank" rel="noopener noreferrer">
+      <img src="images/vch.jpg" alt="VCH" class="follow-icon">
+    </a>
+    <a href="https://x.com/irys_xyz" class="irys-button" target="_blank" rel="noopener noreferrer">
+      <img src="images/irys.jpg" alt="Irys" class="irys-icon">
+    </a>
+  </div>
+  
+  <!-- Top Right Faucet Button -->
+  <a href="https://irys.xyz/faucet" class="faucet-button" target="_blank" rel="noopener noreferrer">🚰 Irys Faucet</a>
+  
+  <div class="wrapper">
+    <header class="header">
+      <div class="header__container">
+        <a href="index.html" class="header__logo logo"><img src="images/logo.jpg" alt="Logo" /></a>
+        <div class="header__navigation">
+          <div class="header__menu menu">
+            <nav class="menu__body">
+              <nav class="menu__body">
+                <ul class="menu__list">
+                  <li class="menu__item"><a href="index.html" class="menu__link">Home</a></li>
+                  <li class="menu__item"><a href="contributors.html" class="menu__link">Contributors</a></li>
+                  <li class="menu__item dropdown">
+                    <a href="#" class="menu__link dropdown-toggle">Playground</a>
+                    <ul class="dropdown-menu">
+                      <li><a href="popsprite.html" class="dropdown-item">PopSprite</a></li>
+                      <li><a href="https://playhirys-gallery.netlify.app" class="dropdown-item">Gallery</a></li>
+                      <li>
+                        <a href="games/find-the-difference/index.html" class="dropdown-item sprite-link">
+                          <img src="images/sprite.png" alt="Sprite" class="sprite-icon">
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="menu__item">
+                    <a href="https://www.irysdune.xyz/" class="menu__link quest-link" target="_blank" rel="noopener noreferrer">
+                      <img src="images/quests.png" alt="Quest" class="quest-icon">
+                      <span>Quest</span>
+                    </a>
+                  </li>
+                  <li class="menu__item"><a href="profile.html" class="menu__link">Profile</a></li>
+                </ul>
+                <button id="headerConnectWallet" class="actions-header__button">🔗 Connect Wallet</button>
+              </nav>
+          </div>
+          <div class="header__actions actions-header">
+            <button type="button" class="menu__icon icon-menu"><span></span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="page">
+      <section class="page__main main main_contact main_pages">
+        <div class="main__container main__container_pages">
+          <h1 class="main__title">Contact Us</h1>
+          <div class="main__text main__text_pages">
+            Get in touch with the PlayHirys team
+          </div>
+        </div>
+      </section>
+      <section class="page__contact contact">
+        <div class="contact__container">
+          <div class="contact__contacts">
+            <h2 class="contact__title">You can find us at</h2>
+            <div class="contact__connect connect-contact">
+              <a href="https://x.com/playhirys" class="connect-contact__item" target="_blank" rel="noopener noreferrer">
+                <div class="connect-contact__icon">🐦</div>
+                <div class="connect-contact__content">
+                  <h3 class="connect-contant__type">Twitter</h3>
+                  <div class="connect-contact__label">@playhirys</div>
+                </div>
+              </a>
+              <a href="https://x.com/irys_xyz" class="connect-contact__item" target="_blank" rel="noopener noreferrer">
+                <div class="connect-contact__icon">🔗</div>
+                <div class="connect-contact__content">
+                  <h3 class="connect-contant__type">Irys</h3>
+                  <div class="connect-contact__label">@irys_xyz</div>
+                </div>
+              </a>
+              <a href="https://iryshub.xyz/" class="connect-contact__item" target="_blank" rel="noopener noreferrer">
+                <div class="connect-contact__icon">🌐</div>
+                <div class="connect-contact__content">
+                  <h3 class="connect-contant__type">Irys Hub</h3>
+                  <div class="connect-contact__label">iryshub.xyz</div>
+                </div>
+              </a>
+            </div>
+            <div class="contact__links">
+              <a href="https://x.com/playhirys" class="contact__link" target="_blank" rel="noopener noreferrer">🐦</a>
+              <a href="https://x.com/irys_xyz" class="contact__link" target="_blank" rel="noopener noreferrer">🔗</a>
+              <a href="https://iryshub.xyz/" class="contact__link" target="_blank" rel="noopener noreferrer">🌐</a>
+            </div>
+          </div>
+          <div class="contact__info">
+            <h2 class="contact__title">About PlayHirys</h2>
+            <div class="contact__text">
+              <p>
+                PlayHirys is a Korean Irys fan-made crypto community dedicated to creating fun, 
+                engaging blockchain games and experiences. We're passionate about building 
+                innovative Web3 gaming solutions that bring the community together.
+              </p>
+              <p>
+                Our team consists of talented developers, designers, and community members 
+                who share a common vision of making blockchain gaming accessible and enjoyable 
+                for everyone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer__container">
+        <a href="https://x.com/playhirys" class="footer__policy" target="_blank" rel="noopener noreferrer">Follow Playhirys!</a>
+        <a href="" class="footer__logo logo"><img src="images/logo.jpg" alt="Logo" /></a>
+        <div class="footer__copyright"><a href="https://x.com/irys_xyz" target="_blank" rel="noopener noreferrer">Follow Irys!</a></div>
+      </div>
+    </footer>
+  </div>
+  <script src="js/script.js"></script>
+      <script src="js/wallet.js"></script>
+  <script>
+    // Initialize wallet integration for header button
+    document.addEventListener('DOMContentLoaded', function() {
+      const headerWalletBtn = document.getElementById('headerConnectWallet');
+      
+      function initializeHeaderButton() {
+        if (headerWalletBtn && window.walletIntegration) {
+          console.log('Initializing header wallet button...');
+          
+          headerWalletBtn.addEventListener('click', function() {
+            console.log('Header wallet button clicked');
+            if (window.walletIntegration.isConnected) {
+              window.walletIntegration.disconnectWallet();
+            } else {
+              window.walletIntegration.connectWallet();
+            }
+          });
+          
+          // Update header button text based on connection status
+          function updateHeaderButton() {
+            if (window.walletIntegration.isConnected) {
+              headerWalletBtn.textContent = window.walletIntegration.getShortWalletAddress();
+            } else {
+              headerWalletBtn.textContent = '🔗 Connect Wallet';
+            }
+          }
+          
+          // Listen for wallet status changes
+          window.walletIntegration.onStatusChange = updateHeaderButton;
+          
+          // Initial update of button text with delay to ensure restoration is complete
+          setTimeout(updateHeaderButton, 1000);
+          
+          console.log('Header wallet button initialized successfully');
+        } else {
+          console.log('Wallet integration not available yet, retrying...');
+        }
+      }
+      
+      // Try to initialize immediately
+      initializeHeaderButton();
+      
+      // Also try after a delay in case wallet integration loads later
+      setTimeout(initializeHeaderButton, 2000);
+      setTimeout(initializeHeaderButton, 5000);
+    });
+  </script>
+</body>
+
+</html>

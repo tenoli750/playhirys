@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <title>Playhirys - Games</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script>
+    // Check if ethers loaded properly
+    if (typeof ethers === 'undefined') {
+      console.error('Ethers.js failed to load. Trying alternative CDN...');
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js';
+      script.onload = function() {
+        console.log('Ethers.js loaded from alternative CDN');
+        // Reinitialize wallet integration
+        if (window.walletIntegration) {
+          window.walletIntegration.init();
+        }
+      };
+      script.onerror = function() {
+        console.error('Failed to load ethers.js from all sources');
+        alert('Failed to load Irys library. Please refresh the page.');
+      };
+      document.head.appendChild(script);
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Floating Buttons -->
+  <div class="floating-buttons">
+    <a href="https://iryshub.xyz/" class="follow-button" target="_blank" rel="noopener noreferrer">
+      <img src="images/vch.jpg" alt="VCH" class="follow-icon">
+    </a>
+    <a href="https://x.com/irys_xyz" class="irys-button" target="_blank" rel="noopener noreferrer">
+      <img src="images/irys.jpg" alt="Irys" class="irys-icon">
+    </a>
+  </div>
+  
+  <!-- Top Right Faucet Button -->
+  <a href="https://irys.xyz/faucet" class="faucet-button" target="_blank" rel="noopener noreferrer">🚰 Irys Faucet</a>
+  
+  <!-- News Updates -->
+  <div class="news-updates" id="newsUpdates">
+    <div class="news-updates__header">
+      <div class="news-updates__title">
+        <span class="news-updates__icon">📰</span>
+        Latest Updates
+      </div>
+      <button class="news-updates__close" onclick="toggleNewsUpdates()">×</button>
+    </div>
+    <div class="news-updates__list">
+      <div class="news-updates__item">
+        <a href="https://phfirstevent.netlify.app/" class="news-updates__link">
+          PlayHirys first onchain event!
+          <span class="news-updates__time">Today</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="wrapper">
+    <header class="header">
+      <div class="header__container">
+        <a href="index.html" class="header__logo logo"><img src="images/logo.jpg" alt="Logo" /></a>
+        <div class="header__navigation">
+          <div class="header__menu menu">
+            <nav class="menu__body">
+              <nav class="menu__body">
+                <ul class="menu__list">
+                  <li class="menu__item"><a href="index.html" class="menu__link">Home</a></li>
+                  <li class="menu__item"><a href="contributors.html" class="menu__link">Contributors</a></li>
+                  <li class="menu__item dropdown">
+                    <a href="#" class="menu__link dropdown-toggle">Playground</a>
+                    <ul class="dropdown-menu">
+                      <li><a href="popsprite.html" class="dropdown-item">PopSprite</a></li>
+                      <li><a href="https://playhirys-gallery.netlify.app" class="dropdown-item">Gallery</a></li>
+                      <li>
+                        <a href="games/find-the-difference/index.html" class="dropdown-item sprite-link">
+                          <img src="images/sprite.png" alt="Sprite" class="sprite-icon">
+                          <span>FTD</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://juicypfp.netlify.app/" class="dropdown-item sprite-link">
+                          <img src="images/pfp-maker.png" alt="Juicy PFP Maker" class="sprite-icon">
+                          <span>PFP Maker</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="menu__item"><a href="games.html" class="menu__link">Games</a></li>
+                  <li class="menu__item">
+                    <a href="https://www.irysdune.xyz/" class="menu__link quest-link" target="_blank" rel="noopener noreferrer">
+                      <img src="images/quests.png" alt="Quest" class="quest-icon">
+                      <span>Quest</span>
+                    </a>
+                  </li>
+                  <li class="menu__item"><a href="profile.html" class="menu__link">Profile</a></li>
+                </ul>
+                <button id="headerConnectWallet" class="actions-header__button">🔗 Connect Wallet</button>
+              </nav>
+          </div>
+          <div class="header__actions actions-header">
+            <button type="button" class="menu__icon icon-menu"><span></span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="page">
+      <section class="page__main main main_games main_pages">
+        <div class="main__container main__container_pages">
+          <h1 class="main__title">Games</h1>
+          <div class="main__text main__text_pages">
+            Games made by playhirys
+          </div>
+        </div>
+      </section>
+      <section class="page__games games-menu">
+        <div class="games-menu__container">
+          <h2 class="games-menu__title title">Our Game Collection</h2>
+          <div class="games-menu__row">
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="games/picnic-with-sprite/index.html">
+                  <div class="item-game__image">
+                    <img src="images/games/picnic.jpg" alt="Picnic with Sprite" />
+                  </div>
+                  <h3 class="item-game__title">Picnic with Sprite</h3>
+                </a>
+                <div class="item-game__text">
+                  A fun puzzle game where you select rectangular areas to score points by achieving a sum of exactly 10.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Puzzle</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <a href="games/picnic-with-sprite/index.html" class="item-game__button button">Play Now</a>
+              </div>
+            </div>
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="games/100-nas-vs-1-sprite-ez/index.html">
+                  <div class="item-game__image">
+                    <img src="images/games/nas-ez.webp" alt="100 NAS vs 1 SPRITE EZ" />
+                  </div>
+                  <h3 class="item-game__title">100 NAS vs 1 SPRITE EZ</h3>
+                </a>
+                <div class="item-game__text">
+                  An exciting fighting game where you battle with 100 NAS against 1 SPRITE in intense combat action.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Fighting</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <div class="item-game__buttons">
+                  <a href="games/100-nas-vs-1-sprite-ez/index.html" class="item-game__button button">Play Now</a>
+                  <a href="https://100nas.netlify.app/" class="item-game__button button p2e-button">P2E</a>
+                </div>
+              </div>
+            </div>
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="games/100-nas-vs-1-sprite-hd/index.html">
+                  <div class="item-game__image">
+                    <img src="images/games/nas-hd.webp" alt="100 NAS vs 1 SPRITE HD" />
+                  </div>
+                  <h3 class="item-game__title">100 NAS vs 1 SPRITE HD</h3>
+                </a>
+                <div class="item-game__text">
+                  An exciting fighting game where you battle with 100 NAS against 1 SPRITE in intense combat action but harder.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Fighting</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <a href="games/100-nas-vs-1-sprite-hd/index.html" class="item-game__button button">Play Now</a>
+              </div>
+            </div>
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="games/100-nas-vs-1-sprite-shd/index.html">
+                  <div class="item-game__image">
+                    <img src="images/games/nas-shd.webp" alt="100 NAS vs 1 SPRITE SHD" />
+                  </div>
+                  <h3 class="item-game__title">100 NAS vs 1 SPRITE SHD</h3>
+                </a>
+                <div class="item-game__text">
+                  An exciting fighting game where you battle with 100 NAS against 1 SPRITE in intense combat action but even more harder.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Fighting</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <a href="games/100-nas-vs-1-sprite-shd/index.html" class="item-game__button button">Play Now</a>
+              </div>
+            </div>
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="games/bubblesprite/index.html">
+                  <div class="item-game__image">
+                    <img src="images/games/bubblesprite.jpg" alt="Bubblesprite" />
+                  </div>
+                  <h3 class="item-game__title">Bubblesprite</h3>
+                </a>
+                <div class="item-game__text">
+                  A fun bubble shooter game where you pop bubbles to score points and compete on the Irys leaderboard.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Puzzle</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <a href="games/bubblesprite/index.html" class="item-game__button button">Play Now</a>
+              </div>
+            </div>
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="games/spriteglide/index.html">
+                  <div class="item-game__image">
+                    <img src="images/games/spriteglide.png" alt="Spriteglide" />
+                  </div>
+                  <h3 class="item-game__title">Spriteglide</h3>
+                </a>
+                <div class="item-game__text">
+                  A thrilling 2D flying game where you control a bird gliding over hills, collecting points and competing on the Irys leaderboard.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Flying</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <a href="games/spriteglide/index.html" class="item-game__button button">Play Now</a>
+              </div>
+            </div>
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="games/spritestack/index.html">
+                  <div class="item-game__image">
+                    <img src="images/games/spritestack.jpg" alt="Spritestack" />
+                  </div>
+                  <h3 class="item-game__title">Spritestack</h3>
+                </a>
+                <div class="item-game__text">
+                  A classic Tetris-style puzzle game with colorful sprites. Stack blocks, clear lines, and compete on the Irys leaderboard.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Puzzle</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <a href="games/spritestack/index.html" class="item-game__button button">Play Now</a>
+              </div>
+            </div>
+            <div class="games-menu__column">
+              <div class="games-menu__item item-game">
+                <a class="item-game__top" href="https://iryslivebets.netlify.app/">
+                  <div class="item-game__image">
+                    <img src="images/games/iryslivebets.jpg" alt="Iryslivebets" />
+                  </div>
+                  <h3 class="item-game__title">Iryslivebets</h3>
+                </a>
+                <div class="item-game__text">
+                  Bet on your favorite teams in real-time! A live betting platform where you can place bets on matches and compete with other players using Irys tokens.
+                </div>
+                <div class="item-game__meta">
+                  <span class="item-game__genre">Betting</span>
+                  <span class="item-game__platform">Browser</span>
+                </div>
+                <a href="https://iryslivebets.netlify.app/" class="item-game__button button">Play Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="footer">
+      <div class="footer__container">
+        <a href="https://x.com/playhirys" class="footer__policy" target="_blank" rel="noopener noreferrer">Follow Playhirys!</a>
+        <a href="" class="footer__logo logo"><img src="images/logo.jpg" alt="Logo" /></a>
+        <div class="footer__copyright"><a href="https://x.com/irys_xyz" target="_blank" rel="noopener noreferrer">Follow Irys!</a></div>
+      </div>
+    </footer>
+  </div>
+  <script src="js/script.js"></script>
+      <script src="js/wallet.js"></script>
+  <script>
+    // Initialize wallet integration for header button
+    document.addEventListener('DOMContentLoaded', function() {
+      const headerWalletBtn = document.getElementById('headerConnectWallet');
+      
+      function initializeHeaderButton() {
+        if (headerWalletBtn && window.walletIntegration) {
+          console.log('Initializing header wallet button...');
+          
+          headerWalletBtn.addEventListener('click', function() {
+            console.log('Header wallet button clicked');
+            if (window.walletIntegration.isConnected) {
+              window.walletIntegration.disconnectWallet();
+            } else {
+              window.walletIntegration.connectWallet();
+            }
+          });
+          
+          // Update header button text based on connection status
+          function updateHeaderButton() {
+            if (window.walletIntegration.isConnected) {
+              headerWalletBtn.textContent = window.walletIntegration.getShortWalletAddress();
+            } else {
+              headerWalletBtn.textContent = '🔗 Connect Wallet';
+            }
+          }
+          
+          // Listen for wallet status changes
+          window.walletIntegration.onStatusChange = updateHeaderButton;
+          
+          // Initial update of button text with delay to ensure restoration is complete
+          setTimeout(updateHeaderButton, 1000);
+          
+          console.log('Header wallet button initialized successfully');
+        } else {
+          console.log('Wallet integration not available yet, retrying...');
+        }
+      }
+      
+      // Try to initialize immediately
+      initializeHeaderButton();
+      
+      // Also try after a delay in case wallet integration loads later
+      setTimeout(initializeHeaderButton, 2000);
+      setTimeout(initializeHeaderButton, 5000);
+    });
+    
+    // News Updates functionality
+    function toggleNewsUpdates() {
+      const newsUpdates = document.getElementById('newsUpdates');
+      if (newsUpdates) {
+        newsUpdates.style.display = newsUpdates.style.display === 'none' ? 'block' : 'none';
+      }
+    }
+    
+    // Auto-hide news updates after 10 seconds (optional)
+    setTimeout(function() {
+      const newsUpdates = document.getElementById('newsUpdates');
+      if (newsUpdates && newsUpdates.style.display !== 'none') {
+        // Uncomment the line below if you want auto-hide functionality
+        // newsUpdates.style.opacity = '0.7';
+      }
+    }, 10000);
+  </script>
+</body>
+
+</html>
